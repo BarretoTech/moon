@@ -35,19 +35,19 @@ jobs:
       matrix:
         include:
           - package: moon_affected
-            runner: depot-ubuntu-24.04-16 # 64GB mem
+            runner: ubuntu-24.04
             mode: walltime
 
           - package: moon_cache
-            runner: depot-ubuntu-24.04-4 # 16GB mem
+            runner: ubuntu-24.04
             mode: walltime
 
           - package: moon_toolchain_plugin
-            runner: depot-ubuntu-24.04-8 # 32GB mem
+            runner: ubuntu-24.04
             mode: walltime
 
           - package: moon_workspace
-            runner: depot-ubuntu-24.04-8 # 32GB mem
+            runner: ubuntu-24.04
             mode: walltime
     runs-on: ${{ matrix.runner }}
     steps:
@@ -64,10 +64,7 @@ jobs:
       - name: Build the benchmark targets
         run: cargo codspeed build -m ${{ matrix.mode }} -p ${{ matrix.package }}
 
-      # CodSpeed's walltime mode installs `linux-tools-$(uname -r)` for perf, but Depot's
-      # runners use a custom kernel that Ubuntu has no matching package for, which fails
-      # the entire apt transaction. Installing perf ourselves (without the kernel specific
-      # package) makes CodSpeed skip its own install.
+      # Install perf before CodSpeed runs the walltime benchmarks.
       - name: Install perf
         run: |
           sudo apt-get update

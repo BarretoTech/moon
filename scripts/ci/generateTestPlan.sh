@@ -5,14 +5,7 @@ coverage="$COVERAGE"
 echo "coverage=$coverage"
 echo "coverage=$coverage" >> "$GITHUB_OUTPUT"
 
-# GH Windows is twice as slow as Linux/macOS
-osCoverage='["depot-ubuntu-24.04-8","depot-macos-15","depot-windows-2025-16"]'
-os='["depot-ubuntu-24.04-4","depot-macos-15","depot-windows-2025-8"]'
+os='["ubuntu-24.04","macos-15","windows-2025"]'
 
-if [[ "$coverage" == "true" ]]; then
-	echo "os=${osCoverage}"
-	echo "os=${osCoverage}" >> "$GITHUB_OUTPUT"
-else
-	echo "os=${os}"
-	echo "os=${os}" >> "$GITHUB_OUTPUT"
-fi
+echo "os=${os}"
+echo "os=${os}" >> "$GITHUB_OUTPUT"
